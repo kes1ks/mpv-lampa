@@ -1,12 +1,12 @@
 (function () {
-  if (window.mpv_v2) return; window.mpv_v2 = true;
+  if (window.mpv_v3) return; window.mpv_v3 = true;
   function start() {
     var orig = Lampa.Player.play;
     Lampa.Player.play = function (data) {
       var url = data && data.url;
       if (url && /\/stream\//.test(url)) {
-        Lampa.Noty.show('MPV: open');
-        window.open('mpvlampa://' + encodeURIComponent(url));
+        Lampa.Noty.show('MPV: location');
+        window.location.href = 'mpvlampa://' + encodeURIComponent(url);
         return;
       }
       return orig.apply(this, arguments);
