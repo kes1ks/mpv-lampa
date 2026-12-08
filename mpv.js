@@ -1,15 +1,12 @@
 (function () {
-  if (window.mpv_v1) return; window.mpv_v1 = true;
-  var MPV = 'C:\\Users\\1\\AppData\\Local\\Programs\\MPV\\mpv.exe';
+  if (window.mpv_v2) return; window.mpv_v2 = true;
   function start() {
     var orig = Lampa.Player.play;
     Lampa.Player.play = function (data) {
       var url = data && data.url;
       if (url && /\/stream\//.test(url)) {
-        try {
-          Lampa.Noty.show('MPV: node');
-          require('child_process').spawn(MPV, [url], { detached: true, stdio: 'ignore' }).unref();
-        } catch (e) { Lampa.Noty.show('MPV ошибка: ' + e.message); }
+        Lampa.Noty.show('MPV: open');
+        window.open('mpvlampa://' + encodeURIComponent(url));
         return;
       }
       return orig.apply(this, arguments);
