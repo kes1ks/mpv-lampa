@@ -7,7 +7,11 @@
     Lampa.Player.play = function (data) {
       var url = data && data.url;
       if (url && /\/stream\//.test(url)) {
-        window.location.href = 'mpvlampa://' + encodeURIComponent(url);
+        var f = document.createElement('iframe');
+        f.style.display = 'none';
+        f.src = 'mpvlampa://' + encodeURIComponent(url);
+        document.body.appendChild(f);
+        setTimeout(function () { f.remove(); }, 3000);
         return;
       }
       return orig.apply(this, arguments);
