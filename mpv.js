@@ -19,20 +19,6 @@
       }
     } catch (e) { note('Node ошибка: ' + e.message); }
 
-    // 2) протокол mpvlampa://
-    var link = 'mpvlampa://' + encodeURIComponent(url);
-    note('MPV: Node нет, пробую способ ' + METHOD);
-    if (METHOD === 'open') window.open(link);
-    else if (METHOD === 'location') window.location.href = link;
-    else if (METHOD === 'iframe') {
-      var f = document.createElement('iframe');
-      f.style.display = 'none';
-      f.src = link;
-      document.body.appendChild(f);
-      setTimeout(function () { f.remove(); }, 3000);
-    }
-  }
-
   function start() {
     note('MPV плагин загружен. UA: ' + navigator.userAgent.slice(0, 60));
     var orig = Lampa.Player.play;
