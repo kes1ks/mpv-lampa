@@ -11,6 +11,7 @@
   }
 
   function start() {
+    Lampa.Noty.show('MPV плагин загружен');
     var orig = Lampa.Player.play;
     Lampa.Player.play = function (data) {
       if (data && data.url && /\/stream\//.test(data.url)) {
