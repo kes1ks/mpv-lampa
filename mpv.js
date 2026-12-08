@@ -14,7 +14,7 @@
         cp.spawn(MPV, [url], { detached: true, stdio: 'ignore' }).unref();
         return;
       }
-    } catch (e)
+    } catch (e) {}
 
     var link = 'mpvlampa://' + encodeURIComponent(url);
     if (METHOD === 'open') window.open(link);
